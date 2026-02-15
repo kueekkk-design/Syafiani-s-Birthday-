@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Syafiani ☁️</title>
+    <style>
+        :root {
+            --bg-blue: #b8c6e8;
+            --card-white: #fdfdfd;
+            --text-dark: #2a5a9e;
+            --accent-pink: #f9aec9;
+        }
+
+        body {
+            background-color: var(--bg-blue);
+            /* Creating the polka dot pattern from your image */
+            background-image: radial-gradient(white 15%, transparent 16%);
+            background-size: 30px 30px;
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: var(--card-white);
+            width: 350px;
+            padding: 40px;
+            border-radius: 50px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 10px solid #fce4ec; /* Soft pink border like the photo */
+            position: relative;
+        }
+
+        .cinna-image {
+            width: 220px;
+            margin: 0 auto 20px;
+            display: block;
+        }
+
+        h1 {
+            color: var(--text-dark);
+            font-size: 2.2rem;
+            margin: 0;
+        }
+
+        .name {
+            color: var(--accent-pink);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        #lyrics {
+            min-height: 50px;
+            color: #889;
+            font-style: italic;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: var(--text-dark);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 10px rgba(42, 90, 158, 0.3);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="music" loop>
+        <source src="https://files.catbox.moe/9p979l.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+        <img src="https://i.ibb.co/Lhb8Y6H/cinnamoroll-star.png" alt="Cinnamoroll" class="cinna-image">
+
+        <h1>Happy Birthday</h1>
+        <span class="name">Syafiani! ☁️</span>
+        
+        <div id="lyrics">
+            <p>Terima kasih, katanya...</p>
+        </div>
+
+        <button class="btn" id="playBtn" onclick="celebrate()">Click Here ✨</button>
+    </div>
+
+    <script>
+        const songLyrics = [
+            "Terima kasih, katanya...",
+            "Semua aku dirayakan.",
+            "Jangan menangis, ku dibuai...",
+            "Sampai tenang.",
+            "Hati ku seberat dunia,",
+            "Semua bentuknya kau rayakan. ✨"
+        ];
+
+        function celebrate() {
+            document.getElementById('music').play();
+            document.getElementById('playBtn').style.display = 'none';
+
+            let line = 0;
+            const lyricEl = document.getElementById('lyrics');
+            
+            // Lyric Loop
+            setInterval(() => {
+                lyricEl.style.opacity = 0;
+                setTimeout(() => {
+                    lyricEl.innerHTML = <b>${songLyrics[line]}</b>;
+                    lyricEl.style.opacity = 1;
+                    line = (line + 1) % songLyrics.length;
+                }, 500);
+            }, 3500);
+
+            // Colorful Confetti
+            setInterval(() => {
+                const c = document.
+createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.top = '-10px';
+                c.style.backgroundColor = ['#b9e2f5', '#fbcce3', '#ffffff', '#ffd54f'][Math.floor(Math.random()*4)];
+                c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 4000);
+            }, 100);
+        }
+    </script>
+</body>
+</html>
